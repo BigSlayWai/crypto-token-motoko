@@ -16,6 +16,11 @@
         "dist/token_assets/"
       ],
       "type": "assets"
+    },
+    "internet_identity": {
+      "type": "custom",
+      "wasm": ".dfx/local/canisters/internet_identity/internet_identity.wasm",
+      "candid": ".dfx/local/canisters/internet_identity/internet_identity.did"
     }
   },
   "defaults": {
@@ -28,7 +33,10 @@
   "networks": {
     "local": {
       "bind": "127.0.0.1:8000",
-      "type": "ephemeral"
+      "type": "ephemeral",
+      "providers": {
+        "internet_identity": "http://127.0.0.1:8000/?canisterId=$(dfx canister id internet_identity)"
+      }
     }
   },
   "version": 1
